@@ -27,3 +27,12 @@
   不足以搜索）；逐字稿导出可用应用或个人令牌。
 - 仅跟踪新增/变更，纪要内容级改动依赖 `doc_updated_at` 水位；超长逐字稿按
   `max_content_chars` 截断。
+
+### 发布记录（0.1.0）
+
+- npm：https://www.npmjs.com/package/hks-meeting-minutes （`latest: 0.1.0`，
+  官方源与 npmmirror 同步，tarball shasum `eb20a483e8655545616aa9d51d5e3ed072f81bfb`）
+- 源码仓库：https://github.com/qxjedtz/gety-meeting-minutes
+- GitHub Release（`v0.1.0`，含 `hks-meeting-minutes-0.1.0.zip` + `manifest.json`）：
+  https://github.com/qxjedtz/gety-meeting-minutes/releases/tag/v0.1.0
+- 社区 Featured 列表 PR：https://github.com/gety-ai/gety-connectors/pull/15
