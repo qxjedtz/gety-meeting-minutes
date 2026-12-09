@@ -1,0 +1,137 @@
+{
+	"id": "hks-meeting-minutes",
+	"name": "会议纪要与转写",
+	"version": "0.1.0",
+	"min_gety_app_version": "0.7.0",
+	"capabilities": ["data-source"],
+	"entry": "dist/main.js",
+	"icon": "icon.svg",
+	"description": "索引飞书妙记及企业会议（其它）系统的会议纪要与完整逐字稿，支持全文搜索。",
+	"author": {
+		"name": "黄克胜",
+		"email": "17671668883@163.com"
+	},
+	"schedule": {
+		"strategy": "interval",
+		"interval_seconds": 3600
+	},
+	"doc_link": {
+		"kind": "url",
+		"field": "url"
+	},
+	"permissions": {
+		"net": [
+			{
+				"config_field": "api_host"
+			}
+		]
+	},
+	"config": {
+		"fields": [
+			{
+				"id": "provider",
+				"title": "会议来源",
+				"type": "dropdown",
+				"required": true,
+				"default_value": "feishu",
+				"options": [
+					{
+						"value": "feishu",
+						"label": "飞书"
+					},
+					{
+						"value": "enterprise",
+						"label": "企业会议（其它）"
+					}
+				]
+			},
+			{
+				"id": "api_host",
+				"title": "API 主机",
+				"type": "text",
+				"required": true,
+				"default_value": "open.feishu.cn",
+				"description": "飞书填 open.feishu.cn；企业会议（其它）填其开放平台 API 主机（如 api.meeting.qq.com），该主机将出现在网络权限中。"
+			},
+			{
+				"id": "user_access_token",
+				"title": "用户访问令牌（飞书）",
+				"type": "password",
+				"required": false,
+				"description": "飞书来源必填：具备妙记搜索与导出权限的 user_access_token（minutes:minutes.search:read、minutes:minutes.transcript:export）。"
+			},
+			{
+				"id": "feishu_app_id",
+				"title": "飞书应用 App ID（可选）",
+				"type": "text",
+				"required": false,
+				"description": "可选：与 App Secret 一起换取 tenant_access_token 导出逐字稿。"
+			},
+			{
+				"id": "feishu_app_secret",
+				"title": "飞书应用 App Secret（可选）",
+				"type": "password",
+				"required": false,
+				"description": "可选：与 App ID 一起换取 tenant_access_token 导出逐字稿。"
+			},
+			{
+				"id": "ent_secret_id",
+				"title": "企业应用 SecretId（其它）",
+				"type": "text",
+				"required": false,
+				"description": "企业会议（其它）来源必填：企业自建应用密钥对中的 SecretId。"
+			},
+			{
+				"id": "ent_secret_key",
+				"title": "企业应用 SecretKey（其它）",
+				"type": "password",
+				"required": false,
+				"description": "企业会议（其它）来源必填：用于请求签名，请勿外泄。"
+			},
+			{
+				"id": "ent_app_id",
+				"title": "企业 ID（其它）",
+				"type": "text",
+				"required": false,
+				"description": "企业会议（其它）来源：企业账户 ID。"
+			},
+			{
+				"id": "ent_sdk_id",
+				"title": "应用 SDK ID（其它，可选）",
+				"type": "text",
+				"required": false,
+				"description": "企业会议（其它）来源：存在 SdkId 时必填。"
+			},
+			{
+				"id": "ent_operator_id",
+				"title": "操作者 userid（其它）",
+				"type": "text",
+				"required": false,
+				"description": "企业会议（其它）来源：用于查询会议列表与录制的用户 ID。"
+			},
+			{
+				"id": "ent_sts_token",
+				"title": "数据票据 STS Token（其它，可选）",
+				"type": "password",
+				"required": false,
+				"description": "转写详情等敏感接口需要的临时票据：先在企业后台配置 Webhook，再调用票据生成接口，经回调获得后填入。"
+			},
+			{
+				"id": "lookback_days",
+				"title": "首次回溯天数",
+				"type": "number",
+				"required": false,
+				"default_value": 30,
+				"description": "首次同步/重建索引时回溯的天数。"
+			},
+			{
+				"id": "max_content_chars",
+				"title": "单文档最大字符数",
+				"type": "number",
+				"required": false,
+				"default_value": 200000,
+				"description": "超长逐字稿将被截断到该字符数。"
+			}
+		]
+	}
+}
