@@ -87,7 +87,7 @@
 					"type": "text",
 					"required": true,
 					"default_value": "open.feishu.cn",
-					"description": "飞书填 open.feishu.cn；企业会议（其它）填其开放平台 API 主机（如 api.meeting.qq.com），该主机将出现在网络权限中。"
+					"description": "飞书填 open.feishu.cn；企业会议（其它）填其开放平台的 API 主机；实际填入的主机会出现在网络权限确认页。"
 				},
 				{
 					"id": "user_access_token",
